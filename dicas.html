@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dicas - AgroAjuda 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-green-50 to-amber-50 min-h-screen">
+
+    <nav class="bg-green-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-tractor text-4xl"></i>
+                <h1 class="text-3xl font-bold">AgroAjuda 2026</h1>
+            </div>
+            <div class="flex gap-6 font-medium">
+                <a href="index.html">Início</a>
+                <a href="plantacoes.html">Plantas</a>
+                <a href="calculadora.html">Calculadora</a>
+                <a href="clima.html">Clima</a>
+                <a href="dicas.html">Dicas</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-6 py-12">
+        <h2 class="text-4xl font-bold text-green-800 mb-10 text-center">💡 Dicas Sustentáveis</h2>
+
+        <div class="text-center mb-8">
+            <button onclick="novaDica()" 
+                    class="bg-green-600 hover:bg-green-700 text-white px-12 py-5 rounded-3xl text-xl font-bold">
+                Nova Dica 🌱
+            </button>
+        </div>
+
+        <div id="dica-container" class="bg-white rounded-3xl shadow-2xl p-12 min-h-[300px] text-center"></div>
+    </div>
+
+    <script>
+        const dicas = [
+            "Use irrigação por gotejamento para economizar até 60% de água.",
+            "Faça rotação de culturas para manter a saúde do solo.",
+            "Plante árvores ao redor da lavoura para criar barreiras naturais contra vento.",
+            "Evite agrotóxicos desnecessários. Prefira controle biológico.",
+            "O solo saudável é o maior patrimônio do agricultor.",
+            "Colete água da chuva para usar na irrigação.",
+            "Monitore a umidade do solo antes de regar.",
+            "Use adubo orgânico feito em casa para reduzir custos.",
+            "Plante espécies nativas para atrair polinizadores.",
+            "Regue sempre no final da tarde ou de manhã cedo para evitar evaporação."
+        ];
+
+        function novaDica() {
+            const container = document.getElementById('dica-container');
+            const random = Math.floor(Math.random() * dicas.length);
+            
+            container.innerHTML = `
+                <div class="text-6xl mb-8">💡</div>
+                <p class="text-2xl leading-relaxed text-green-800 font-medium">${dicas[random]}</p>
+            `;
+        }
+
+        // Mostra uma dica ao carregar
+        window.onload = novaDica;
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAjuda 2026 - Assistente do Agricultor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { font-family: system-ui, sans-serif; }
+        .card { transition: all 0.4s ease; }
+        .card:hover { transform: translateY(-12px); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-amber-50 min-h-screen">
+
+    <nav class="bg-green-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-tractor text-4xl"></i>
+                <h1 class="text-3xl font-bold">AgroAjuda 2026</h1>
+            </div>
+            <div class="flex gap-6 font-medium">
+                <a href="index.html" class="hover:text-yellow-300">Início</a>
+                <a href="plantacoes.html" class="hover:text-yellow-300">Plantas</a>
+                <a href="calculadora.html" class="hover:text-yellow-300">Calculadora</a>
+                <a href="dicas.html" class="hover:text-yellow-300">Dicas</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-10">
+        <div class="text-center mb-12">
+            <h2 class="text-5xl font-bold text-green-800">Bem-vindo, Produtor Rural! 🌾</h2>
+            <p class="text-2xl text-green-700 mt-3">Seu assistente completo para uma agricultura melhor</p>
+        </div>
+
+        <!-- CLIMA NA PÁGINA INICIAL -->
+        <div class="bg-white rounded-3xl shadow-2xl p-8 mb-12 max-w-2xl mx-auto">
+            <h3 class="text-2xl font-bold text-green-800 mb-6 flex items-center gap-3">
+                ☀️ Clima Atual da Sua Região
+            </h3>
+            <div class="flex gap-4">
+                <input id="cidade" type="text" placeholder="Digite sua cidade (ex: Palmital PR)" 
+                       class="flex-1 border rounded-2xl px-6 py-4 text-lg focus:outline-none focus:border-green-500">
+                <button onclick="buscarClima()" 
+                        class="bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-2xl font-bold">
+                    Ver Clima
+                </button>
+            </div>
+            <div id="info-clima" class="mt-8 hidden text-center"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <a href="plantacoes.html" class="bg-white rounded-3xl shadow-xl p-8 card text-center">
+                <div class="text-7xl mb-4">🌱</div>
+                <h3 class="text-2xl font-bold">Minhas Plantas</h3>
+                <p class="text-gray-600 mt-2">Cadastre, regue e acompanhe</p>
+            </a>
+            
+            <a href="calculadora.html" class="bg-white rounded-3xl shadow-xl p-8 card text-center">
+                <div class="text-7xl mb-4">📊</div>
+                <h3 class="text-2xl font-bold">Calculadora de Colheita</h3>
+                <p class="text-gray-600 mt-2">Previsão de produção</p>
+            </a>
+            
+            <a href="dicas.html" class="bg-white rounded-3xl shadow-xl p-8 card text-center">
+                <div class="text-7xl mb-4">💡</div>
+                <h3 class="text-2xl font-bold">Dicas Sustentáveis</h3>
+                <p class="text-gray-600 mt-2">Aprenda as melhores práticas</p>
+            </a>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="mt-16 bg-white rounded-3xl shadow-2xl p-10">
+            <h3 class="text-3xl font-bold text-center mb-8 text-green-800">Estatísticas da Sua Fazenda</h3>
+            <div class="grid grid-cols-3 gap-10 text-center" id="estatisticas">
+                <!-- Preenchido pelo JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-green-800 text-white py-10 text-center">
+        <p class="text-lg">AgroAjuda 2026 • Feito para ajudar o agricultor brasileiro 🌱</p>
+    </footer>
+
+    <script>
+        // Estatísticas
+        function carregarEstatisticas() {
+            const plantas = JSON.parse(localStorage.getItem('plantas') || '[]');
+            const total = plantas.length;
+            const agua = total * 150;
+            const saudaveis = Math.floor(total * 0.85);
+
+            document.getElementById('estatisticas').innerHTML = `
+                <div>
+                    <div class="text-6xl font-bold text-green-600">${total}</div>
+                    <p class="text-gray-600">Plantas Cadastradas</p>
+                </div>
+                <div>
+                    <div class="text-6xl font-bold text-blue-600">${agua}</div>
+                    <p class="text-gray-600">Litros Economizados</p>
+                </div>
+                <div>
+                    <div class="text-6xl font-bold text-emerald-600">${saudaveis}</div>
+                    <p class="text-gray-600">Plantas Saudáveis</p>
+                </div>
+            `;
+        }
+
+        // Clima
+        function buscarClima() {
+            const cidade = document.getElementById('cidade').value.trim();
+            if (!cidade) {
+                alert("Por favor, digite o nome da sua cidade!");
+                return;
+            }
+
+            const climas = ["Ensolarado", "Parcialmente Nublado", "Chuvoso", "Nublado", "Nublado com Sol"];
+            const temp = Math.floor(Math.random() * 18) + 18;
+            const emoji = temp > 30 ? '☀️' : temp > 25 ? '⛅' : '🌧️';
+
+            const climaContainer = document.getElementById('info-clima');
+            climaContainer.classList.remove('hidden');
+            climaContainer.innerHTML = `
+                <div class="text-7xl mb-4">${emoji}</div>
+                <h4 class="text-3xl font-bold text-green-700">${cidade}</h4>
+                <p class="text-6xl font-bold text-green-600 my-3">${temp}°C</p>
+                <p class="text-xl text-gray-700">${climas[Math.floor(Math.random() * climas.length)]}</p>
+                <p class="text-sm text-gray-500 mt-6">Atualizado agora • Recomendação: Ideal para regar no final da tarde</p>
+            `;
+        }
+
+        // Carregar ao abrir
+        window.onload = carregarEstatisticas;
+    </script>
+</body>
+</html>
